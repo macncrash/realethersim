@@ -14,7 +14,7 @@ const FAVOURITES = '\u2665'; // the Browse filter chip for hearted systems (not 
 // Category display order (mirrors the archetype-switcher tabs) for the Browse grid's filter chips.
 const CATEGORY_ORDER = [
   'Attractor', 'Map', 'Fractal', 'Surface', 'Spacetime', 'Volume', 'Conformal', 'Kaleidoscope', 'Linework', 'Bloom',
-  'Parametric', 'Life', 'Fluid', 'Field', 'Oscillator', 'Billiard', 'Matter', 'Sampler', 'Orbital', 'Spectral', 'N-Body', 'Cosmology', 'Plasma', 'Atmosphere', 'Tiling', 'Number', 'Neural', 'Network', 'Rotation', 'Quantum', 'Custom',
+  'Parametric', 'Life', 'Fluid', 'Field', 'Oscillator', 'Billiard', 'Matter', 'Sampler', 'Orbital', 'Spectral', 'N-Body', 'Cosmology', 'Plasma', 'Atmosphere', 'Tiling', 'Number', 'Computation', 'Neural', 'Network', 'Rotation', 'Quantum', 'Custom',
 ];
 
 type Tab = 'whatsnew' | 'browse' | 'about';

@@ -638,6 +638,12 @@ export async function bootstrap(canvas: HTMLCanvasElement): Promise<Engine> {
       controls.update();
     }
     // Flat tilings and the Hopfield panel, face on; the axon from a little above, so the tube reads as a tube.
+    if ($archetypeId.get() === 'blackHoleShadow') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.6); controls.update(); }
+    if ($archetypeId.get() === 'photonSphere') { controls.target.set(0.1, -0.2, 0); camera.position.set(0.1, -0.2, 3.5); controls.update(); }
+    if ($archetypeId.get() === 'busyBeaver') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.9); controls.update(); }
+    if ($archetypeId.get() === 'salesman') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 3.0); controls.update(); }
+    if ($archetypeId.get() === 'hypergraph') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.7); controls.update(); }
+    if ($archetypeId.get() === 'expandingUniverse') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.9); controls.update(); }
     if ($archetypeId.get() === 'quasicrystal') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 3.1); controls.update(); }
     if ($archetypeId.get() === 'pinwheel') { controls.target.set(-0.15, 0, 0); camera.position.set(-0.15, 0, 4.2); controls.update(); }
     if ($archetypeId.get() === 'hopfield') { controls.target.set(0.2, 0, 0); camera.position.set(0.2, 0, 4.1); controls.update(); }
@@ -1514,6 +1520,12 @@ export async function bootstrap(canvas: HTMLCanvasElement): Promise<Engine> {
           else if (id === 'doublePendulumSwarm') { controls.target.set(0, -0.2, 0); camera.position.set(0, -0.2, 3.4); }
           else if (id === 'ising') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 3.1); }
           else if (id === 'penrose') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 3.0); }
+          else if (id === 'blackHoleShadow') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.6); }
+          else if (id === 'photonSphere') { controls.target.set(0.1, -0.2, 0); camera.position.set(0.1, -0.2, 3.5); }
+          else if (id === 'busyBeaver') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.9); }
+          else if (id === 'salesman') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 3.0); }
+          else if (id === 'hypergraph') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.7); }
+          else if (id === 'expandingUniverse') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 2.9); }
           else if (id === 'quasicrystal') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 3.1); }
           else if (id === 'pinwheel') { controls.target.set(-0.15, 0, 0); camera.position.set(-0.15, 0, 4.2); }
           else if (id === 'hopfield') { controls.target.set(0.2, 0, 0); camera.position.set(0.2, 0, 4.1); }
@@ -1562,7 +1574,9 @@ export async function bootstrap(canvas: HTMLCanvasElement): Promise<Engine> {
         controls.update();
         const dt = Math.min($global.get().dt || 1 / 60, 0.05);
         // enough steps to develop the system AND fill its trail ring buffer (trails need ~trailLength steps)
-        const DEVELOP = Math.max(200, ($global.get().trailLength || 0) + 80);
+        // a few systems only show what they are about after a longer run
+        const SLOW: Record<string, number> = { expandingUniverse: 554, busyBeaver: 1500, hypergraph: 1700, salesman: 500 };
+        const DEVELOP = SLOW[id] ?? Math.max(200, ($global.get().trailLength || 0) + 80);
         let elapsed = 0; // reset per system → deterministic shader time for raymarch captures
         for (let f = 0; f < DEVELOP; f++) {
           elapsed += dt;

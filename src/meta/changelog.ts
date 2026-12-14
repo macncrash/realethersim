@@ -18,6 +18,21 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+      "version": "0.1.110",
+      "date": "2026-12-14",
+      "title": "Down the rabbit hole: black holes, horizons and the limits of computing",
+      "summary": "Six new systems. Two show what light does near a black hole, one maps how far we can see in an expanding universe, and three open a new Computation category: a five-state machine that runs for 47 million steps, a network that grows from one rewriting rule, and the travelling salesman.",
+      "newSystems": ["blackHoleShadow", "photonSphere", "expandingUniverse", "busyBeaver", "hypergraph", "salesman"],
+      "notes": [
+          "Black Hole Shadow (Spacetime): Luminet's 1979 picture of a thin disc of gas round a black hole, computed from traced light rays. The far side of the disc stands up as an arch, the underside arrives as a thin ghost ring round the shadow, and the side turning toward you is about 56 times brighter than the side turning away. Switch the bending and the beaming off one at a time to see what each does.",
+          "Light Rays Past a Black Hole (Spacetime): a beam of rays skims the hole. Those aimed inside 5.196 M fall in; those just outside wind round and leave, one more full turn for every factor of 535 closer to the critical aim. Narrow the beam to a millionth of M and count the turns.",
+          "Expanding Universe (Cosmology): a map and a chart of our universe from the Big Bang to 40 billion years, with the Hubble sphere, the particle horizon and the event horizon as three rings. Light aimed at us is carried away first and still arrives, or never arrives at all. With today's measured values the age comes out at 13.8 billion years and the edge of what we can see at 46.1 billion light years.",
+          "Busy Beaver (Computation): the longest-running Turing machines with 2, 3, 4 and 5 states, drawn as a space-time diagram that keeps zooming out until all 47,176,870 steps of the 5-state champion fit, with the hidden counting game that makes it run so long. Also a counter that can never halt, and a 6-state machine nobody can yet predict.",
+          "Hypergraph Rewriting (Computation): start from one node tied to itself, apply one rewriting rule wherever it fits, and watch a loop, a tree, a nested triangle, a sheet or a spongy lump grow. Each structure's growth dimension is measured, not assumed. The idea that real space works this way is speculation, and the notes say so.",
+          "Travelling Salesman (Computation): three searches untangle a tour through up to 2000 cities, falling fast and then stalling a few per cent short. With 12 cities or fewer the true shortest tour is computed exactly and drawn underneath, so you can see the search hit it or miss. Whether P = NP is still an open problem."
+      ]
+  },
+  {
       "version": "0.1.109",
       "date": "2026-11-23",
       "title": "Favourites: your hearted systems, one click away",

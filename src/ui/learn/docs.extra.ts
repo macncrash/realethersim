@@ -5621,6 +5621,482 @@ o[1] = p.b * x[0];`,
           }
       ]
   },
+  blackHoleShadow: {
+      "title": "Black Hole Shadow (Lensed Disc)",
+      "about": "What would a black hole look like if you could see one up close? In 1979 Jean-Pierre Luminet worked it out for the simplest case: a black hole that does not spin, with a thin flat disc of hot gas circling it. This is that picture, computed the same way. The disc is flat, like Saturn's rings, and yet you see it from above and below at once. Light from the part of the disc behind the hole is bent up and over it, so the far side stands up as an arch. Light from the underside is bent right round the hole and reaches you as a thin ring, the ghost image, hugging the dark centre. And the left side, where the gas is rushing toward you at up to half the speed of light, is far brighter than the right, where it is rushing away. The dark centre is the shadow: any light aimed closer than 5.2 M to the hole falls in, so nothing comes from there. Try the physics choice. 'No gravity' shows the plain tilted disc you would expect; 'bending of light only' adds the arch and the ghost ring but lights both sides alike; the full setting adds the redshift and the beaming. Then change the view: from nearly edge on the arch is tallest, and from straight above the disc is a plain ring again, only slightly enlarged. The Event Horizon Telescope's 2019 picture of the black hole in M87 shows a dark centre of the same origin, though the gas there is a thick hot cloud and not a thin disc.",
+      "howItWorks": "Units: G = c = M = 1, so lengths are in M = GM/c² (the horizon is at 2 M). A ray of light around a non-spinning hole obeys u″ + u = 3u², where u = 1/r and the angle ψ is swept round the hole. A fan of about 900 rays is traced back from the observer by fourth-order Runge–Kutta, each started far away with impact parameter b (how far off-centre it is aimed). Rays with b below 3√3 M = 5.196 M fall in; the tracing finds that threshold to six decimal places, and a distant ray bends by 4M/b, Einstein's 1915 value. From the fan, a table gives the b at which a point of the disc at radius r, at angle γ from the line of sight, is seen: sweeping γ for the direct image, and 2π − γ for the ghost image, which goes round the far side. Each particle is a patch of gas on a circular orbit, turning at the Keplerian rate Ω = r^−3/2; the innermost stable orbit, at 6 M, takes 92.3 M of time (about 34 days for the black hole in M87, half an hour for the one at the centre of our galaxy). Its light arrives with frequency ratio g = √(1 − 3/r) / (1 − Ω L), where L is the ray's angular momentum about the disc's axis, and its brightness is multiplied by g⁴. The disc's own glow is Page and Thorne's: zero at 6 M, greatest at 9.55 M, falling as r⁻³. Brightness is shown by how many particles are lit: each particle appears with probability proportional to g⁴ times the area of picture its patch of gas makes, so the density of points follows the brightness. Checked, for a view from 10° above the disc: the far edge of a 20 M disc appears 11.9 M above the centre (a flat picture would put it at 3.47 M) and the inner edge at 6.67 M (flat: 1.04 M); at the inner edge g is 1.32 on the approaching side and 0.483 on the receding side, a brightness ratio of about 56; the ghost image lies between about 5.3 M and 9.3 M from the centre, and the disc itself hides between a fifth and a third of it. Seen face on, light from the inner edge arrives at 1/√2 of its frequency. Approximations: each frame shows where the gas is now, ignoring the time light takes to cross the system; colour follows the gas's own temperature and is not shifted by g; third and higher images, which crowd against the shadow's edge, are left out; the brightest 5% of the picture is clipped.",
+      "equations": [
+          {
+              "label": "path of light (u = 1/r)",
+              "latex": "\\frac{d^2u}{d\\psi^2} + u = 3Mu^2"
+          },
+          {
+              "label": "edge of the shadow",
+              "latex": "b_c = 3\\sqrt{3}\\,M \\approx 5.196\\,M"
+          },
+          {
+              "label": "weak bending",
+              "latex": "\\delta \\approx \\frac{4M}{b}"
+          },
+          {
+              "label": "frequency shift of orbiting gas",
+              "latex": "g = \\frac{\\nu_{\\rm obs}}{\\nu_{\\rm em}} = \\frac{\\sqrt{1 - 3M/r}}{1 - \\Omega L_z},\\qquad \\Omega = \\sqrt{M/r^3}"
+          },
+          {
+              "label": "observed brightness",
+              "latex": "I_{\\rm obs} = g^4\\, I_{\\rm em}"
+          },
+          {
+              "label": "the disc's glow (x = √(r/M))",
+              "latex": "F(r) \\propto \\frac{1}{(r-3M)\\,r^{5/2}}\\left[x - \\sqrt6 + \\frac{\\sqrt3}{2}\\ln\\frac{(x+\\sqrt3)(\\sqrt6-\\sqrt3)}{(x-\\sqrt3)(\\sqrt6+\\sqrt3)}\\right]"
+          }
+      ],
+      "params": [
+          {
+              "key": "tilt",
+              "symbol": "",
+              "meaning": "how far above the disc's plane you are looking from: 3° is nearly edge on, 87° nearly straight down"
+          },
+          {
+              "key": "outer",
+              "symbol": "",
+              "meaning": "the radius of the disc's outer edge; the inner edge is always the innermost stable orbit at 6 M"
+          },
+          {
+              "key": "physics",
+              "symbol": "",
+              "meaning": "everything; the bending of light alone, with both sides equally bright; or no gravity at all"
+          },
+          {
+              "key": "image",
+              "symbol": "",
+              "meaning": "show the direct image, the ghost image that went round the far side of the hole, or both"
+          },
+          {
+              "key": "speed",
+              "symbol": "",
+              "meaning": "how fast the gas turns; at 1 the innermost orbit takes about six seconds"
+          }
+      ],
+      "code": "for each impact parameter b:            // once\n  u = 0, u' = 1/b\n  step u'' = -u + 3u²  (RK4), recording u(ψ)\n  stop if u < 0 (escaped) or u > 1/2 (fell in)\n\nfor each patch of gas at (r, φ):       // every frame\n  cos γ = cos(tilt) cos φ             // angle from the line of sight\n  b = the b with u(γ; b) = 1/r        // direct;  ghost: u(2π − γ; b)\n  place it at distance b from the centre\n  g = √(1 − 3/r) / (1 − Ω L_z)\n  light it with probability ∝ g⁴ × picture area",
+      "links": [
+          {
+              "label": "Luminet 1979 — Image of a spherical black hole with thin accretion disk (Astronomy and Astrophysics 75, 228)",
+              "url": "https://ui.adsabs.harvard.edu/abs/1979A&A....75..228L"
+          },
+          {
+              "label": "Page and Thorne 1974 — Disk-accretion onto a black hole (Astrophysical Journal 191, 499)",
+              "url": "https://doi.org/10.1086/152990"
+          },
+          {
+              "label": "Event Horizon Telescope Collaboration 2019 — First M87 results I: the shadow of the supermassive black hole",
+              "url": "https://doi.org/10.3847/2041-8213/ab0ec7"
+          }
+      ]
+  },
+  photonSphere: {
+      "title": "Light Rays Past a Black Hole",
+      "about": "How close can light pass a black hole and still get away? A beam of parallel rays comes in from the left, each aimed a different distance off-centre. The rays that miss by a wide margin are bent a little, the same bending Eddington measured at the edge of the Sun in 1919. Closer rays swing right round the hole. Rays aimed inside 5.196 M (gold) fall through the horizon, the red circle at 2 M. Between the two there is one exact aim at which a ray spirals onto the dashed circle at 3 M, the photon sphere, and goes round it for ever. Now narrow the beam with the half-width knob while it stays centred on that critical aim. The rays just outside it wind round the hole before leaving, and the closer they are, the more turns they make: one more full turn for every factor of about 535 closer. At a beam one part in ten million wide they make three full turns. There is no end to it, and that is why the dark shadow of a black hole has a bright edge: light from everywhere around the hole can reach you by winding once, twice, three times round, each copy squeezed about 535 times thinner than the last. Watch the dashes, too. They move on the clock of someone far away, and on that clock light slows as it nears the horizon and never quite arrives.",
+      "howItWorks": "Units: G = c = M = 1, so lengths and times are in M = GM/c². Each ray is a null geodesic of the Schwarzschild metric: with u = 1/r and ψ the angle swept round the hole, u″ + u = 3u², started far away with u = 0 and u′ = 1/b, where b is the impact parameter (how far off-centre the ray is aimed). It is integrated by fourth-order Runge–Kutta in steps of 0.0015 radians. The dashes move in the far observer's time, dt = dψ / (b u² (1 − 2u)), and the ray's own particles are spaced evenly in that time, so they bunch where light is seen to go slowly. Some particles stay still and mark each path; the rest move along it. Checked: rays fall in below b = 3√3 M and escape above it (found to eight decimal places); far away the bending is 4M/b, with the next term 15π/4 · (M/b)²; a ray aimed at b = 10 M passes no closer than 8.789 M, and one aimed just outside the critical value grazes 3.00 M; near the critical aim the bending is −ln(b/b_c − 1) − 0.4002 radians, so it grows by a full turn for every factor of e^2π = 535.5; a ray aimed one part in ten million outside makes 3.00 turns; one turn round the photon sphere takes 32.6 M of the far observer's time; and a ray falling straight in takes 10.2 M to cover the last 1 M down to 2.01 M. The paths are drawn in Schwarzschild's radius and angle. That is a map of where the light goes, not a view through a telescope: for what an observer would see, open Black Hole Shadow. A ray's dashes are dropped at r = 2.002 M, where in reality the light would have reddened and faded from view.",
+      "equations": [
+          {
+              "label": "path of light (u = 1/r)",
+              "latex": "\\frac{d^2u}{d\\psi^2} + u = 3Mu^2"
+          },
+          {
+              "label": "critical aim",
+              "latex": "b_c = 3\\sqrt{3}\\,M,\\qquad r_{\\rm photon\\ sphere} = 3M"
+          },
+          {
+              "label": "bending, far away",
+              "latex": "\\delta \\approx \\frac{4M}{b}"
+          },
+          {
+              "label": "bending, near the critical aim",
+              "latex": "\\delta \\approx -\\ln\\!\\Big(\\frac{b}{b_c} - 1\\Big) + \\ln\\big[216(7 - 4\\sqrt3)\\big] - \\pi"
+          },
+          {
+              "label": "closest approach",
+              "latex": "b = \\frac{r_{\\min}}{\\sqrt{1 - 2M/r_{\\min}}}"
+          },
+          {
+              "label": "the far observer's time",
+              "latex": "dt = \\frac{d\\psi}{b\\,u^2\\,(1 - 2Mu)}"
+          }
+      ],
+      "params": [
+          {
+              "key": "aim",
+              "symbol": "b",
+              "meaning": "how far off-centre the middle of the beam is aimed; it starts on the critical value, 5.196 M"
+          },
+          {
+              "key": "spread",
+              "symbol": "",
+              "meaning": "half the width of the beam as a power of ten: 0 is 1 M either side of the aim, −6 is a millionth of M"
+          },
+          {
+              "key": "rays",
+              "symbol": "",
+              "meaning": "how many rays the beam is drawn with"
+          },
+          {
+              "key": "sides",
+              "symbol": "",
+              "meaning": "send the beam past one side of the hole, or mirror it on both"
+          },
+          {
+              "key": "speed",
+              "symbol": "",
+              "meaning": "how fast the far observer's clock runs"
+          }
+      ],
+      "code": "for each ray, aimed b off-centre:\n  u = 0, u' = 1/b, ψ = 0, t = 0\n  repeat (RK4, dψ = 0.0015):\n    u'' = -u + 3u²\n    t  += dψ / (b u² (1 − 2u))\n    record (r = 1/u, ψ) at equal steps of t\n  until u < 0 (escaped) or u ≥ 1/2 (fell in)\n\nbending = ψ_escape − π",
+      "links": [
+          {
+              "label": "Darwin 1959 — The gravity field of a particle (Proceedings of the Royal Society A 249, 180)",
+              "url": "https://doi.org/10.1098/rspa.1959.0015"
+          },
+          {
+              "label": "Bozza 2002 — Gravitational lensing in the strong field limit (Physical Review D 66, 103001)",
+              "url": "https://doi.org/10.1103/PhysRevD.66.103001"
+          },
+          {
+              "label": "Photon sphere (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Photon_sphere"
+          }
+      ]
+  },
+  busyBeaver: {
+      "title": "Busy Beaver (Turing Machines)",
+      "about": "How long can a very simple computer run before it stops? Take a Turing machine: a head on a tape of cells holding 0 or 1, with a handful of states. At each step it reads the cell under it and, depending on its state, writes a 0 or a 1, moves one cell left or right and changes state. Start every machine with a given number of states on a blank tape. Some never stop. Of those that do, the one that runs longest is the busy beaver. With 2 states the record is 6 steps. With 3 it is 21, with 4 it is 107. With 5 states it is 47,176,870. Heiner Marxen and Jürgen Buntrock found that machine in 1989; that nothing with 5 states runs longer was only proved in 2024, by an online collaboration called bbchallenge, with a proof checked by computer. For 6 states nobody knows, and the answer is at least astronomically large. Tibor Radó showed in 1962 that these numbers grow faster than any function a computer could calculate, so there can be no general shortcut: you have to run the machines, and for some of them nobody can say what running them will show. The picture is the machine's whole history. The tape runs left to right, time runs downward, a cell holding 1 is lit and the head is amber. For the small machines every step is a row. The 5-state run is 47 million steps on a tape 12,289 cells wide, so the picture keeps zooming out as it goes, and a shape appears: a row of fins, each about 25/9 times as long and 5/3 as wide as the one before. Each fin is one lap of a simple game. The machine starts a lap with one solid block of 1s, turns it in one quick pass out and back into a sparse pattern with one cell in three lit (the lighter weave on the right), then slowly rebuilds a solid block about 5/3 as long, working from the left. The green ticks on the left edge mark the start of each lap. After 14 laps the block is 12,284 cells long, which leaves remainder 2 when divided by 3, and that is the one case in which the machine halts. On the right are the machine's states (each letter is as bright as the share of recent steps spent in that state; the red square lights when it halts), the step count, a bar for how far the run is towards its halt, the number of 1s on the tape, and the real tape around the head over the last 35 steps, one row per step, so you can see it is the same small machine all along. Try the 2, 3 and 4-state champions first, where you can follow every step. Then try the two machines that are not champions. The counter has a halt instruction it can never reach, and counts in binary for ever. Antihydra has 6 states and plays a game much like the 5-state champion's, and nobody has been able to prove whether it ever stops. The logarithmic time axis gives every lap about the same height.",
+      "howItWorks": "The machines are run exactly, one step at a time, on a tape of 32,768 cells with the head starting in the middle. A machine is written in the standard text form: one group per state, A first, giving for a 0 and then for a 1 the symbol to write, the direction to move and the next state, with Z for halt. The halting step counts as a step. Checked by running them: 1RB1LB_1LA1RZ halts after 6 steps leaving 4 ones; 1RB1RZ_1LB0RC_1LC1LA after 21 steps leaving 5 (a different 3-state machine leaves six, in 14 steps); 1RB1LB_1LA0LC_1RZ1LD_1RD0RA after 107 steps leaving 13; 1RB1LC_1RC1RB_1RD0LE_1LA1LD_1RZ0LA after 47,176,870 steps leaving 4098, having used 12,289 cells. What the 5-state champion does was worked out from its own run. Call a landmark any moment when it is in state A on a blank cell with one solid block of x ones immediately to its right and nothing else on the tape. From the blank tape the landmarks have x = 0, 6, 16, 34, 64, 114, 196, 334, 564, 946, 1584, 2646, 4416, 7366, 12284, and then the machine halts. The rule behind them: if x = 3k the next block is 5k + 6, reached after 5k² + 19k + 15 steps; if x = 3k + 1 it is 5k + 9, after 5k² + 25k + 27 steps; if x = 3k + 2 the machine halts after 6k + 12 steps leaving k + 4 ones. This was checked by starting the machine from a block of every length from 0 to 120, and added up along the list above it gives exactly 47,176,870 steps and 4098 ones. Inside a lap, the first 2x + 7 steps take the head out and back and leave the pattern 1 0 0 repeated, about a third of the 1s; after that each trip out and back turns one 1 0 0 into part of a solid block on the left, which grows by 5 cells a trip. The laps grow so fast that the last full one, from 7366 to 12284, takes 30,196,527 steps, 64% of the run; the final lap, in which the machine halts, takes only 24,576, which is one row of the picture. The counter, 1LB1RZ_1RC0LB_0RC1LB, was written for this page: state A runs once and no instruction leads back to it, so its halt can never be reached. It keeps a binary number to the left of a wall and reaches the count k at step 4k − 2·(number of 1s in k) + 1 (checked for the first 50,000 counts); after 16 million steps it has used 23 cells. Antihydra is 1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA, reported in June 2024. Write A(a, b) for a block of a ones, a 0, a block of b ones and the head just past them in state E. The BusyBeaverWiki gives the rules A(a, 2b) → A(a + 2, 3b + 2), A(a + 1, 2b + 1) → A(a, 3b + 3) and A(0, 2b + 1) → halt, with their step counts. Here the machine reaches A(0, 4) at step 11 and follows those rules exactly for all 16 laps of its first 16 million steps, without halting; started by hand from A(0, b) with b odd, it does halt. So b follows n → ⌊3n/2⌋ + 2 from 4, the left block gains 2 on an even n and loses 1 on an odd one, and the machine halts only if the left block runs out. Whether that ever happens is an open problem. The drawing of long runs is the only approximation. The diagram has 280 rows and 336 columns. Each row is one snapshot of the tape taken from an equal stretch of the run, at a random moment within the stretch so that the machine's own rhythm cannot hide between snapshots; when 512 snapshots are stored, one of each pair is dropped and the stretch doubles. The logarithmic axis keeps every step up to 256 and then stretches that grow by 2% each. Each column covers a range of cells and is lit according to the share of 1s in it, through a 4 × 4 dither pattern, so a solid block is solid and a one-in-three pattern is a lighter weave. The bottom row always shows the tape as it is now. The head's past positions are drawn only while neighbouring rows are neighbouring steps. The run is spread over frames: the short machines take 4, about 10 and 15 seconds; a long run starts at 3.6 steps a second and then each frame adds 1.2% of the steps so far, up to 40,000 steps a frame, so the 5-state run takes about 38 seconds at speed 1, then holds for 7 and starts again. The bar is in true proportion to the steps; the pace is not. Machines with no known halt are stopped at 16 million steps and restarted.",
+      "equations": [
+          {
+              "label": "one step",
+              "latex": "(q,\\ s) \\;\\mapsto\\; (\\text{write } s',\\ \\text{move} \\pm 1,\\ \\text{go to } q')"
+          },
+          {
+              "label": "the busy beaver",
+              "latex": "S(n) = \\max\\{\\text{steps}(M) : M \\text{ has } n \\text{ states and halts from a blank tape}\\}"
+          },
+          {
+              "label": "known values",
+              "latex": "S(2) = 6,\\quad S(3) = 21,\\quad S(4) = 107,\\quad S(5) = 47{,}176{,}870"
+          },
+          {
+              "label": "the 5-state champion's map",
+              "latex": "x \\mapsto \\begin{cases} \\tfrac{5x}{3} + 6 & x \\equiv 0 \\\\ \\tfrac{5x + 22}{3} & x \\equiv 1 \\\\ \\text{halt} & x \\equiv 2 \\end{cases} \\pmod 3"
+          },
+          {
+              "label": "steps in a lap",
+              "latex": "5k^2 + 19k + 15\\ (x = 3k),\\qquad 5k^2 + 25k + 27\\ (x = 3k + 1),\\qquad 6k + 12\\ (x = 3k + 2)"
+          },
+          {
+              "label": "Antihydra",
+              "latex": "n \\mapsto \\left\\lfloor \\tfrac{3n}{2} \\right\\rfloor + 2,\\qquad a \\mapsto \\begin{cases} a + 2 & n \\text{ even} \\\\ a - 1 & n \\text{ odd (halt if } a = 0) \\end{cases}"
+          }
+      ],
+      "params": [
+          {
+              "key": "machine",
+              "symbol": "",
+              "meaning": "the champion for 2, 3, 4 or 5 states, a counter that never halts, or Antihydra, whose fate is unknown"
+          },
+          {
+              "key": "speed",
+              "symbol": "",
+              "meaning": "how fast the run is played"
+          },
+          {
+              "key": "axis",
+              "symbol": "",
+              "meaning": "time down the picture in even steps, or logarithmically, which gives each lap about the same height"
+          }
+      ],
+      "code": "tape = all 0;  head = 0;  state = A;  steps = 0\nwhile state ≠ halt:\n  (write, move, next) = table[state][tape[head]]\n  tape[head] = write\n  head += move            // −1 left, +1 right\n  state = next;  steps += 1\n\n// 5-state champion, seen from far off:\nx = 0\nwhile x mod 3 ≠ 2:  x = (x mod 3 == 0) ? 5x/3 + 6 : (5x + 22)/3\nhalt",
+      "links": [
+          {
+              "label": "Radó 1962 — On non-computable functions (Bell System Technical Journal 41, 877)",
+              "url": "https://doi.org/10.1002/j.1538-7305.1962.tb00480.x"
+          },
+          {
+              "label": "Marxen & Buntrock 1990 — Attacking the Busy Beaver 5 (Bulletin of the EATCS 40, 247), archived copy",
+              "url": "https://web.archive.org/web/20061009135243/https://drb.insel.de/~heiner/BB/mabu90.html"
+          },
+          {
+              "label": "The bbchallenge Collaboration 2025 — Determination of the fifth Busy Beaver value (arXiv:2509.12337)",
+              "url": "https://arxiv.org/abs/2509.12337"
+          },
+          {
+              "label": "The Busy Beaver Challenge",
+              "url": "https://bbchallenge.org/"
+          },
+          {
+              "label": "Antihydra (BusyBeaverWiki)",
+              "url": "https://wiki.bbchallenge.org/wiki/Antihydra"
+          },
+          {
+              "label": "Busy beaver (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Busy_beaver"
+          }
+      ]
+  },
+  salesman: {
+      "title": "Travelling Salesman (Easy to Check, Hard to Find)",
+      "about": "If someone hands you a route through a list of cities, how hard is it to check how long it is? Not hard at all: add up the legs. Now turn the question round and ask for the shortest route. Nobody knows a method that is guaranteed to find it quickly for every set of cities, and that gap, between checking an answer and finding one, is the heart of the P versus NP question. Whether P = NP is an open problem. On the left are the cities and the present tour, a closed loop through all of them, in amber; edges that have just been swapped in flash magenta. Top right is the meter: the tour cut open and laid out straight, wrapped into rows each exactly as long as the green reference line above them. A finished tour is one full row and a stub, and the stub is how much too long it is. Bottom right is the history: the excess over the reference, falling towards the green line, with the scale stretched near the bottom so the last few per cent can be seen. With 12 cities or fewer the reference is the true shortest tour, found exactly and drawn in green underneath, so you can see at once whether the search found it or got stuck: plain 2-opt finds it for about 61 sets of 12 cities in every 100. With more cities the exact answer is out of reach and the reference is a law for the best tour through many random points, 0.7124 √N. Set 1000 cities and the first method: a random tour 23 times too long untangles as you watch to within a fifth of the law, and there it stops. The other two methods do better, and still stop a few per cent short. That last few per cent is where the difficulty lives. Try all three methods (each is given the same cities), and with annealing try a start temperature near zero, which makes it plain 2-opt again, or a fast cooling.",
+      "howItWorks": "Cities are uniform random points in the unit square; each run takes a fresh set. Checking a tour is N additions. Finding the best is a search among (N − 1)!/2 tours: 181,440 for 10 cities, 19,958,400 for 12, 6.1 × 10¹⁶ for 20, 4.4 × 10³⁰ for 30. The Held–Karp dynamic programme (1962) gets the exact optimum without listing them: for every set S of cities and every city j in it, it keeps the shortest path from the start through all of S ending at j, and builds larger sets from smaller ones. That takes exactly (N − 1)(N − 2)·2^(N−3) steps, which grows as N²·2ᴺ: 56,320 steps for 12 cities (354 times fewer than there are tours), 44,826,624 for 20, 1.1 × 10¹¹ for 30 and 3.3 × 10¹⁷ for 50, and at N = 30 it would need a table of about 16 thousand million numbers. Much better than trying every tour, and still exponential. It is used here up to N = 12 and agrees with brute force at 8 and 9 cities. The yes-or-no form of the problem (is there a tour shorter than L?) is NP-complete: it contains the Hamiltonian circuit problem, which Karp showed NP-complete in 1972, and Papadimitriou showed in 1977 that the problem stays NP-hard when the cities are points in the plane. The three searches are heuristics and promise nothing. 2-opt (Croes 1958): take two edges of the tour, and if the other way of joining the two pieces is shorter, switch; stop when no pair helps. Such a tour has no crossing edges. The first method starts from a random tour and looks at every pair. The second starts from the nearest-neighbour tour (always go to the nearest city not yet visited), does 2-opt looking only at each city's 10 nearest neighbours, then Or-opt (lift a run of one, two or three cities and put it between two others, either way round), in turn until neither helps. The third is simulated annealing (Kirkpatrick, Gelatt and Vecchi 1983) with the 2-opt move: a random move that shortens the tour is taken, and one that lengthens it by Δ is taken with probability e^(−Δ/T). T starts at the chosen multiple of the typical spacing 0.7124/√N, falls by the chosen fraction after every 30N proposals (a sweep), and once it is below 0.03 only improvements are taken; the red curve is T. Every method ends with a scan of all pairs, so every finished tour is 2-optimal, and the length is kept up to date move by move (checked against a recount after every move). Checked: with 8, 10 and 12 cities, 2-opt from a random tour reaches the true optimum for 85%, 74% and 61% of 300 sets; the second method for 99% of sets of 8 and 92% of sets of 12; annealing for 93% of sets of 12. With 1000 cities (4 sets) a random tour is 23 times the law and the nearest-neighbour tour 1.30 times; 2-opt from random ends at 1.16, the second method at 1.075 after only 345 improving moves, and annealing (start 1, cooling 1%) at 1.047, between 1.03 and 1.07 from set to set. With 200 cities (20 sets) the three end at 1.18, 1.10 and 1.07. Annealing 200 cities from a start temperature of 0.05 ends at 1.15, no better than 2-opt; cooling 30% a sweep gives 1.09, and 0.3% gives 1.065. The law (Beardwood, Halton and Hammersley 1959) is a limit for large N in area A, L → β√(NA), and β is known only from numerical work: 0.7124 ± 0.0002 (Johnson, McGeoch and Rothberg 1996). In a finite square the best tour is longer than the law says: the exact optima here average 1.29, 1.27 and 1.25 times the law at N = 8, 10 and 12. So for large N the green line is a floor that cannot quite be reached, part of every gap above it is the law's own shortfall, and how far these tours are from the true optimum at N = 1000 is not something this simulation can tell you. The history's vertical scale is asinh(excess / 10%), nearly linear below 10% and logarithmic above; the faint lines mark 10%, 100% and 1000% over the reference. The pace is set for watching (moves are rationed per frame), so the time a run takes on screen is not a measure of its computing cost. A finished tour is held for four seconds before new cities appear.",
+      "equations": [
+          {
+              "label": "checking a tour (easy)",
+              "latex": "L(\\pi) = \\sum_{i=1}^{N} \\big|\\mathbf x_{\\pi(i+1)} - \\mathbf x_{\\pi(i)}\\big|,\\qquad \\pi(N+1) = \\pi(1)"
+          },
+          {
+              "label": "how many tours",
+              "latex": "\\frac{(N-1)!}{2}"
+          },
+          {
+              "label": "Held–Karp",
+              "latex": "C(S, j) = \\min_{k \\in S\\setminus\\{j\\}} \\big[\\,C(S\\setminus\\{j\\}, k) + d_{kj}\\big],\\qquad \\text{steps} = (N-1)(N-2)\\,2^{N-3}"
+          },
+          {
+              "label": "2-opt move (edges a–b, c–d become a–c, b–d)",
+              "latex": "\\Delta = d_{ac} + d_{bd} - d_{ab} - d_{cd} < 0"
+          },
+          {
+              "label": "annealing",
+              "latex": "P(\\text{accept}) = \\min\\big(1, e^{-\\Delta/T}\\big),\\qquad T \\leftarrow (1 - c)\\,T \\ \\text{each sweep}"
+          },
+          {
+              "label": "Beardwood–Halton–Hammersley law",
+              "latex": "\\lim_{N\\to\\infty} \\frac{L_{\\min}}{\\sqrt{NA}} = \\beta \\approx 0.7124"
+          }
+      ],
+      "params": [
+          {
+              "key": "cities",
+              "symbol": "N",
+              "meaning": "how many cities; with 12 or fewer the true shortest tour is found exactly and shown in green"
+          },
+          {
+              "key": "method",
+              "symbol": "",
+              "meaning": "random tour then 2-opt; nearest-neighbour tour then 2-opt and Or-opt; or simulated annealing"
+          },
+          {
+              "key": "temperature",
+              "symbol": "T₀",
+              "meaning": "annealing only: the start temperature, in units of the typical spacing 0.7124/√N (0 is plain 2-opt)"
+          },
+          {
+              "key": "cooling",
+              "symbol": "c",
+              "meaning": "annealing only: the fraction by which the temperature falls after each sweep of 30N proposals"
+          },
+          {
+              "key": "speed",
+              "symbol": "",
+              "meaning": "how fast the search is played"
+          }
+      ],
+      "code": "length(tour) = Σ dist(tour[i], tour[i+1])            // checking: N additions\n\n// 2-opt: b follows a, d follows c\nΔ = dist(a,c) + dist(b,d) − dist(a,b) − dist(c,d)\nif Δ < 0:  reverse the stretch b … c;  length += Δ\n\n// annealing: the same move, chosen at random\nif Δ < 0 or random() < exp(−Δ / T):  make the move\nafter every 30·N proposals:  T ← (1 − c) · T\n\n// Held–Karp, exact, for N ≤ 12\nbest[{j}][j] = dist(0, j)\nfor each set S of cities (not city 0), small to large, each j in S:\n  best[S][j] = min over k in S, k ≠ j of  best[S − j][k] + dist(k, j)\noptimum = min over j of  best[all][j] + dist(j, 0)",
+      "links": [
+          {
+              "label": "Karp 1972 — Reducibility among combinatorial problems (Complexity of Computer Computations, 85–103)",
+              "url": "https://doi.org/10.1007/978-1-4684-2001-2_9"
+          },
+          {
+              "label": "Papadimitriou 1977 — The Euclidean travelling salesman problem is NP-complete (Theor. Comput. Sci. 4, 237)",
+              "url": "https://doi.org/10.1016/0304-3975(77)90012-3"
+          },
+          {
+              "label": "Held & Karp 1962 — A dynamic programming approach to sequencing problems (J. SIAM 10, 196)",
+              "url": "https://doi.org/10.1137/0110015"
+          },
+          {
+              "label": "Croes 1958 — A method for solving traveling-salesman problems (Oper. Res. 6, 791)",
+              "url": "https://doi.org/10.1287/opre.6.6.791"
+          },
+          {
+              "label": "Kirkpatrick, Gelatt & Vecchi 1983 — Optimization by simulated annealing (Science 220, 671)",
+              "url": "https://doi.org/10.1126/science.220.4598.671"
+          },
+          {
+              "label": "Beardwood, Halton & Hammersley 1959 — The shortest path through many points (Proc. Camb. Phil. Soc. 55, 299)",
+              "url": "https://doi.org/10.1017/S0305004100034095"
+          },
+          {
+              "label": "Johnson, McGeoch & Rothberg 1996 — Asymptotic experimental analysis for the Held-Karp traveling salesman bound (the 0.7124 estimate)",
+              "url": "https://www.osti.gov/biblio/416817"
+          },
+          {
+              "label": "Travelling salesman problem (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem"
+          },
+          {
+              "label": "P versus NP problem (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/P_versus_NP_problem"
+          }
+      ]
+  },
+  hypergraph: {
+      "title": "Hypergraph Rewriting (Space from Rules)",
+      "about": "Could space be built from nothing but a list of which things are related to which? In 2020 Stephen Wolfram and collaborators proposed models of exactly that kind. The whole state is a list of relations, each one an ordered pair or triple of numbered nodes, with no positions and no distances. One rule says: wherever you find this small pattern of relations, replace it with that one, perhaps making a new node. Apply the rule everywhere it fits, again and again, and see what grows. Here the first rule starts from a single node tied to itself twice. After 13 steps it is 3039 nodes and 6078 relations, and nobody put its shape in. Change the rule and a different thing grows: a closed loop, a branching tree, a triangle nested inside itself, a sheet. The picture is only a drawing of the network. Springs pull related nodes together, all nodes push each other apart, and the whole thing turns slowly so you can see its depth. Nodes are bright points; each relation is a line, a triangle if it joins three different nodes, or a small ring if it joins a node to itself. Colour runs from amber for the oldest relations to cyan for the newest. The structure grows to the chosen size, rests while its growth dimension is measured (read it in the system's label), and starts again. Try the sheet and watch the small cyan ring: it marks the one place where the rule fits, and it knits the whole sheet one stitch at a time. Try the tree and the loop, which double at every step. A caution that matters: the idea that real space is such a network is a speculative research programme, not established physics. No experiment supports it and many physicists are sceptical. What this page can state honestly is what each rule does: its counts, and a measured dimension.",
+      "howItWorks": "A relation is an ordered list of two or three node numbers. A rule has a pattern of one or two relations and a replacement; letters in the pattern stand for any nodes (two letters may stand for the same node), and a letter that appears only in the replacement makes a new node. The five rules: lump {{x,y},{x,z}} → {{x,z},{x,w},{y,w},{z,w}} from {{0,0},{0,0}}; loop {{x,y}} → {{x,z},{z,y}} from {{0,0}}; tree {{x,y}} → {{x,y},{y,z}} from {{0,0}}; nested triangle {{x,y,z}} → {{x,u,w},{y,v,u},{z,w,v}} from {{0,1,2}}; sheet {{x,y,y},{z,x,u}} → {{y,v,y},{y,z,v},{u,v,v}} from {{0,0,0},{0,0,0}}. Results depend on the order of updating, so here it is. A step uses only relations present when it starts. Of all the ways the pattern fits, take first the one whose newest relation is oldest; among those, the one whose other relation is oldest; if the same two relations fit both ways round, the way that gives the pattern's first relation the older one. Apply it and go on down the list, skipping any fit that reuses a relation already used in this step. New relations go on the end of the list in the order the rule writes them. This follows the idea of the standard order in Wolfram's paper but has not been compared with its published counts, so treat the numbers as this sim's own. The matcher is general for rules of this size and is checked, relation for relation, against a slow version that lists every fit and sorts. Checked counts: each rewrite adds 1 node and 2 relations (lump), 1 and 1 (loop, tree, sheet), 3 and 2 (nested triangle). The lump has 1, 2, 4, 7, 12, 23, 42, 77, 142, 263, 483, 892, 1651, 3039 nodes after steps 0 to 13, always with twice as many relations. Loop and tree have 2ⁿ nodes and relations after n steps. The nested triangle has 3ⁿ relations and (3ⁿ⁺¹ + 3)/2 nodes: 3282 and 2187 after 7 steps. The sheet rule fits in exactly one place at every step, so 3299 steps give 3300 nodes. Dimension is measured, not assumed. Call two nodes neighbours if some relation holds both. V(r) is the number of nodes within r hops of a node, averaged over every node, and the growth dimension is the least-squares slope of log V against log r from r = 2 up to the largest r whose ball holds at most a quarter of the nodes. This yardstick reads low on anything finite: on an endless square grid, where V = 2r² + 2r + 1 exactly, the same fit over r = 2 to 19 gives 1.83, not 2, and nodes near an edge have smaller balls still. Results at full size: loop 0.98 (r = 2 to 255; on the ring V = 2r + 1 exactly). Nested triangle 1.36, 1.43, 1.47 at steps 5, 6, 7 (r = 2 to 41 at the last), creeping toward the Sierpiński triangle's log 3 / log 2 = 1.585. Sheet 1.57, 1.62, 1.68, 1.70 at 501, 1001, 2001 and 3300 nodes (r = 2 to 19), still climbing. Lump 2.08, 2.16, 2.21, 2.26 at steps 11 to 14 (r = 2 to 12 at step 13): it has not settled at any size that fits here, and the larger values published for this rule come from far bigger graphs than this sim can hold. Tree 2.53, 2.81, 3.09 at steps 9, 10, 11, rising by about 0.27 at every step without limit: its balls grow faster than any power, so it has no dimension at all. The drawing: springs of rest length 1 between nodes that share a relation, repulsion between all nodes (summed with a Barnes–Hut tree), one relaxation step per frame, and a uniform swelling of the whole layout when a rule has just split many relations at once. The layout carries no information the list of relations does not; the same network can be drawn folded or flat.",
+      "equations": [
+          {
+              "label": "the lump rule",
+              "latex": "\\{\\{x,y\\},\\{x,z\\}\\} \\;\\to\\; \\{\\{x,z\\},\\{x,w\\},\\{y,w\\},\\{z,w\\}\\}"
+          },
+          {
+              "label": "ball volume",
+              "latex": "V_r = \\frac1N \\sum_{v} \\#\\{u : \\operatorname{dist}(u,v) \\le r\\}"
+          },
+          {
+              "label": "growth dimension",
+              "latex": "V_r \\sim r^{\\,d},\\qquad d = \\frac{\\Delta \\log V_r}{\\Delta \\log r}"
+          },
+          {
+              "label": "the yardstick on a square grid",
+              "latex": "V_r = 2r^2 + 2r + 1"
+          },
+          {
+              "label": "nested triangle after n steps",
+              "latex": "\\text{relations} = 3^{n},\\qquad \\text{nodes} = \\tfrac12\\left(3^{\\,n+1} + 3\\right)"
+          },
+          {
+              "label": "Sierpiński triangle",
+              "latex": "d = \\frac{\\log 3}{\\log 2} \\approx 1.585"
+          }
+      ],
+      "params": [
+          {
+              "key": "rule",
+              "symbol": "",
+              "meaning": "which rewriting rule: lump {{x,y},{x,z}} → {{x,z},{x,w},{y,w},{z,w}}; loop {{x,y}} → {{x,z},{z,y}}; tree {{x,y}} → {{x,y},{y,z}}; nested triangle {{x,y,z}} → {{x,u,w},{y,v,u},{z,w,v}}; sheet {{x,y,y},{z,x,u}} → {{y,v,y},{y,z,v},{u,v,v}}"
+          },
+          {
+              "key": "speed",
+              "symbol": "",
+              "meaning": "how fast rewrites are applied; at high speed the drawing cannot keep up and comes out more crumpled"
+          },
+          {
+              "key": "size",
+              "symbol": "N",
+              "meaning": "growth stops at the last whole step that fits in this many nodes (at the largest: lump 3039, loop and tree 2048, nested triangle 3282, sheet 3300)"
+          },
+          {
+              "key": "turn",
+              "symbol": "",
+              "meaning": "how fast the drawing turns; 0 holds it still"
+          }
+      ],
+      "code": "state = a list of relations, oldest first      // e.g. [[0,0],[0,0]]\n\none step:\n  fits = every way the pattern matches relations present now\n  sort fits: newest relation oldest first, then the other one,\n             then pattern's first relation the older\n  for each fit, in order:\n    if it reuses a relation already used this step: skip\n    remove its relations\n    append the replacement (new letters = new node numbers)\n\ngrowth dimension:\n  for every node v: breadth-first search, count nodes within r hops\n  V[r] = the average count\n  d = slope of log V against log r, r = 2 .. (largest r with V[r] <= N/4)\n\ndrawing, every frame:\n  spring (rest length 1) along each relation\n  repulsion between all nodes (Barnes-Hut tree)\n  move each node a damped step; rescale to fit the frame",
+      "links": [
+          {
+              "label": "Wolfram 2020 — A Class of Models with the Potential to Represent Fundamental Physics (Complex Systems 29, 107)",
+              "url": "https://doi.org/10.25088/ComplexSystems.29.2.107"
+          },
+          {
+              "label": "The same paper on arXiv (2004.08210)",
+              "url": "https://arxiv.org/abs/2004.08210"
+          },
+          {
+              "label": "Wikipedia — Hypergraph",
+              "url": "https://en.wikipedia.org/wiki/Hypergraph"
+          },
+          {
+              "label": "Wikipedia — Sierpiński triangle",
+              "url": "https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle"
+          },
+          {
+              "label": "Wikipedia — Force-directed graph drawing",
+              "url": "https://en.wikipedia.org/wiki/Force-directed_graph_drawing"
+          }
+      ]
+  },
+  expandingUniverse: {
+      "title": "Expanding Universe (Horizons)",
+      "about": "How far can we see, and is there anything we will never see? The universe is 13.8 billion years old, yet the most distant matter whose light has reached us is now 46 billion light years away, because space kept stretching while the light was on its way. The map on the left has us at the centre and runs from the Big Bang to 40 billion years; the clock shows the date and the rim of the map flashes at today. Matter rides outward with the expansion. Three rings mark three different edges that are easy to mix up. Cyan is the Hubble sphere: beyond it, matter is receding from us faster than light (today it is 14.5 billion light years away). Violet is the particle horizon, the edge of what we can see so far: outside it there is only dim dust, and inside it the galaxies are lit. Notice that most of the lit galaxies lie outside the cyan ring. We see them, although they are moving away faster than light, and those now beyond about 16.5 billion light years always have been. Red is the event horizon (today 16.7 billion light years away): light leaving now from beyond it will never get here. The dotted rings are light heading straight for us. Amber light is losing ground, because the space between it and us grows faster than light can cross it. It turns green at the moment it starts to gain, which is exactly when the cyan ring sweeps out past it, and then it closes in and arrives. Red light never arrives. At today's date three new rings are sent: one from inside the Hubble sphere; one from between the cyan and red rings, which hangs almost still for billions of years and is still 12 billion light years away when the loop ends; and one from beyond the red ring, which is carried away for good. The chart on the right tells the same story with distance across and time upward: the three edges as curves, each ring of light as a track, a line rising for the present moment and a dashed line for today. The tracks that bulge outward before coming back to the left edge are the 'teardrop' light cones. The light of the microwave background did this in the extreme: it set out from only 41 million light years away, from gas that was receding at 66 times the speed of light. Things to try: switch the distances to comoving, which takes the expansion out, so the galaxies stand still and all light moves inward, some of it stalling short of us; set dark energy to 0, and the red ring and the red light vanish, because that universe has no event horizon; raise the map radius to 50 to watch the particle horizon reach 46 billion light years at today.",
+      "howItWorks": "A Friedmann–Lemaître–Robertson–Walker universe of matter, radiation and a cosmological constant: H² = H0²(Ωr a⁻⁴ + Ωm a⁻³ + Ωk a⁻² + ΩΛ), with a = 1 today. Curvature is Ωk = 1 − Ωm − ΩΛ as the two knobs read. The radiation, Ωr = 4.184 × 10⁻⁵/h² (photons at 2.7255 K and three massless neutrino species; 9.2 × 10⁻⁵ at the default), is taken out of ΩΛ so that the default is exactly flat. Distances are in billions of light years (Gly) and times in billions of years (Gyr), with 1/H0 = 977.79 Gyr divided by H0 in km/s/Mpc. Three integrals of the Friedmann equation do all the work: cosmic time t = ∫ da/(aH), conformal time η = ∫ c da/(a²H) from the Big Bang, and the same integral from now to infinity. They are done by Gauss–Legendre quadrature in the variable √a, which removes the square-root singularity at the Big Bang, and for the picture a(t) and η(t) are tabulated by fourth-order Runge–Kutta integration of da/dt = aH and dη/dt = c/a in the variable t^(1/3). Then, in proper distance, the Hubble sphere is at c/H, the particle horizon at a·η, the event horizon at a·(η∞ − η), and light aimed at us at a·(C − η) with C fixed along its path. So every inbound ring of light belongs to one family, and the event horizon is simply the member with C = η∞. The light's proper distance changes at the rate HD − c, which is positive beyond the Hubble sphere: that is why light out there recedes, and why it turns round exactly on the Hubble sphere. Checked against closed forms to better than one part in a million: Einstein–de Sitter (a ∝ t^(2/3), age 2/(3H0) = 9.67 Gyr, particle horizon 2c/H0 = 3ct, no event horizon); de Sitter (exponential growth, event horizon fixed at c/H); radiation only (a ∝ t^(1/2)); the empty universe (a ∝ t); and the age formula for flat matter plus Λ. For the default (Planck 2018: H0 = 67.4 km/s/Mpc, Ωm = 0.315, flat) the tests pin: age 13.79 Gyr (Planck's estimate is 13.787 ± 0.020), Hubble radius 14.51 Gly, particle horizon 46.13 Gly, event horizon 16.68 Gly, the Hubble sphere and the event horizon both tending to 17.53 Gly, and a total comoving reach for light of 62.81 Gly. Leaving the radiation out would put the particle horizon at 47.0 Gly. The figure often quoted, 46.5 Gly, comes from older parameters (H0 = 71, Ωm = 0.27), for which the same code gives 14.28 Gpc = 46.6 Gly. Today matter recedes at exactly c at redshift 1.48, at 1.15c on the event horizon (redshift 1.87) and at 3.18c on the particle horizon. The comoving Hubble radius peaked at 16.5 Gly when the deceleration ended, 7.7 Gyr after the Big Bang, so any galaxy now farther than that has receded faster than light for its whole history. Today's light cone, the ring that arrives at 13.8 Gyr, was widest at 5.85 Gly, 4.05 Gyr after the Big Bang (redshift 1.59), exactly where it crossed the Hubble sphere. The light of the microwave background (redshift 1090) set out from gas 41 million light years away that was receding at 66c; that gas is now 45.2 Gly away and receding at 3.1c. The five rings on their way from the start arrive when the particle horizon is ½, ¾, 1, 1¼ and 1½ times today's: at 1.7, 5.6, 13.8 and 34.1 Gyr, and never. Of the three sent today, the one from 8.7 Gly arrives at 26.5 Gyr; the one from 15.6 Gly, where matter recedes at 1.07c, drifts out to 15.7 Gly, is still 12.3 Gly away at 40 Gyr and arrives at 61 Gyr; the one from 21.7 Gly never arrives, and in comoving terms stalls 5.0 Gly short of us. With Davis and Lineweaver's parameters (Ωm = 0.3, ΩΛ = 0.7, H0 = 70, no radiation) the same code gives the figures in their paper: 13.5 Gyr, 46 Gly, faster than light beyond redshift 1.46, event horizon at redshift 1.8, and the microwave background's source receding at 58c then and 3.2c now. Approximations: the universe is taken as perfectly smooth; neutrinos are massless; the knobs are limited to universes that begin with a Big Bang and expand for ever; in a curved universe matter is spread evenly over the curved space and the map shows radial distance correctly but not lengths around a circle, like a polar map of the Earth (a closed universe ends at its antipode); the dim dust and the bright galaxies are two separate samples of the same uniform matter, and in proper distance the dust is left out for the first 0.25 Gyr, until its finite sample fills the map.",
+      "equations": [
+          {
+              "label": "Friedmann equation",
+              "latex": "H^2 = \\left(\\frac{\\dot a}{a}\\right)^2 = H_0^2\\left(\\Omega_r a^{-4} + \\Omega_m a^{-3} + \\Omega_k a^{-2} + \\Omega_\\Lambda\\right)"
+          },
+          {
+              "label": "Hubble sphere (recession v = HD equals c)",
+              "latex": "D_H = \\frac{c}{H}"
+          },
+          {
+              "label": "particle horizon",
+              "latex": "D_P(t) = a(t)\\int_0^{t}\\frac{c\\,dt'}{a(t')} = a\\,\\eta"
+          },
+          {
+              "label": "event horizon",
+              "latex": "D_E(t) = a(t)\\int_t^{\\infty}\\frac{c\\,dt'}{a(t')} = a\\,(\\eta_\\infty - \\eta)"
+          },
+          {
+              "label": "light aimed at us",
+              "latex": "D(t) = a(t)\\,[\\,C - \\eta(t)\\,],\\qquad \\frac{dD}{dt} = HD - c"
+          },
+          {
+              "label": "curvature radius",
+              "latex": "R = \\frac{c}{H_0\\sqrt{|\\Omega_k|}},\\qquad \\Omega_k = 1 - \\Omega_m - \\Omega_\\Lambda"
+          }
+      ],
+      "params": [
+          {
+              "key": "omegaM",
+              "symbol": "Ω_m",
+              "meaning": "how much matter there is, as a share of the density that would make space flat (0.315 is the measured value)"
+          },
+          {
+              "key": "omegaL",
+              "symbol": "Ω_Λ",
+              "meaning": "dark energy, as the same kind of share; with none there is no event horizon. If the two do not add up to 1, space is curved: closed above 1, open below"
+          },
+          {
+              "key": "h0",
+              "symbol": "H_0",
+              "meaning": "the expansion rate today; a higher value makes a younger, smaller universe"
+          },
+          {
+              "key": "view",
+              "symbol": "",
+              "meaning": "proper distance (what a ruler would read at that moment) or comoving distance (expansion taken out, so galaxies stay put)"
+          },
+          {
+              "key": "scale",
+              "symbol": "",
+              "meaning": "the distance from the centre to the rim of the map, and across the chart, in billions of light years; ticks on the chart are 10 apart"
+          },
+          {
+              "key": "speed",
+              "symbol": "",
+              "meaning": "billions of years per second of viewing"
+          }
+      ],
+      "code": "// once per universe\nfor t from 0 to 40 Gyr:                 // RK4 in u = t^(1/3)\n  da/dt = a H(a)\n  dη/dt = c / a\nη∞ = η(today) + ∫ c da / (a² H)  from a = 1 to ∞\n\n// every frame, at time t\nHubble sphere    D = c / H\nparticle horizon D = a η\nevent horizon    D = a (η∞ − η)\nmatter at χ      D = a χ          // lit if χ < η\nlight ring C     D = a (C − η)\n  red    if C ≥ η∞                // never arrives\n  amber  if D > c / H             // losing ground\n  green  otherwise                // closing in",
+      "links": [
+          {
+              "label": "Davis and Lineweaver 2004 — Expanding Confusion: common misconceptions of cosmological horizons and the superluminal expansion of the Universe (Publications of the Astronomical Society of Australia 21, 97)",
+              "url": "https://doi.org/10.1071/AS03040"
+          },
+          {
+              "label": "The same paper, free to read (arXiv astro-ph/0310808)",
+              "url": "https://arxiv.org/abs/astro-ph/0310808"
+          },
+          {
+              "label": "Planck Collaboration 2020 — Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics 641, A6)",
+              "url": "https://doi.org/10.1051/0004-6361/201833910"
+          },
+          {
+              "label": "Wikipedia — Observable universe",
+              "url": "https://en.wikipedia.org/wiki/Observable_universe"
+          }
+      ]
+  },
   hopfield: {
       "title": "Hopfield Memory",
       "about": "How can a memory be stored everywhere at once and found again from a damaged clue? John Hopfield's 1982 answer: a network of simple on/off neurons, all connected, whose connections hold the memories. Storing a pattern uses Hebb's rule, 'cells that fire together wire together': for every pair of neurons, strengthen the connection if the pattern has them alike and weaken it if it has them different. To recall, start from a damaged copy and let neurons, one at a time, flip to whichever side their inputs vote for. Each flip lowers the network's energy, so it rolls downhill into the nearest valley, and the stored patterns are the valleys. On the left are the 1024 neurons; on the right, the pattern the network is trying to recall and a bar for its overlap with each stored pattern, rising to the top as recall succeeds. There is a hard limit. Store random patterns past about 0.14 per neuron (138 here) and the valleys run together: recall collapses into a muddle. With the six pictures, which overlap each other a lot, recall is good but not perfect, and some cues settle into blends. Raise the temperature and neurons sometimes flip the wrong way; enough of that and nothing is remembered.",
