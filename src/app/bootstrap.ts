@@ -485,8 +485,8 @@ export async function bootstrap(canvas: HTMLCanvasElement): Promise<Engine> {
     }
     // The white hole is a funnel with an erupting throat — elevated 3/4, like the embedding diagrams.
     if ($archetypeId.get() === 'whiteHole') {
-      controls.target.set(0, -0.1, 0);
-      camera.position.set(0, 1.7, 3.1);
+      controls.target.set(0, -0.15, 0);
+      camera.position.set(0, 2.1, 3.1);
       controls.update();
     }
     // The Martian clouds are a high sheet over a horizon haze — look gently up from below.
@@ -1492,7 +1492,7 @@ export async function bootstrap(canvas: HTMLCanvasElement): Promise<Engine> {
           else if (id === 'galaxyCollision') { controls.target.set(0, 0, 0); camera.position.set(0, 1.9, 5.0); }
           else if (id === 'lightning') { controls.target.set(0, 0, 0); camera.position.set(0, 0, 3.4); }
           else if (id === 'structureFormation') { controls.target.set(0, 0, 0); camera.position.set(2.2, 1.5, 2.7); }
-          else if (id === 'whiteHole') { controls.target.set(0, -0.1, 0); camera.position.set(0, 1.7, 3.1); }
+          else if (id === 'whiteHole') { controls.target.set(0, -0.15, 0); camera.position.set(0, 2.1, 3.1); }
           else if (id === 'marsClouds') { controls.target.set(0, 0.25, 0); camera.position.set(0, -0.15, 3.0); }
           else if (id === 'impactFragmentation') { controls.target.set(0, 0, 0); camera.position.set(1.4, 1.0, 3.2); }
           else if (id === 'pulsar') { controls.target.set(0, 0, 0); camera.position.set(0.5, 1.1, 3.4); }

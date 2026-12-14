@@ -2730,28 +2730,80 @@ o[1] = p.b * x[0];`,
     ],
   },
   whiteHole: {
-    title: 'White Hole',
-    about:
-      "The time-reverse of a black hole — and the other half of the same exact geometry. The full Schwarzschild solution of general relativity contains both: a region whose horizon everything can enter but nothing can leave, and its mirror, a region whose horizon everything can LEAVE but nothing can enter. A white hole doesn't pull the universe in; it pours itself out. Honesty first: no white hole has ever been observed, and it may be an idealised solution nature never builds (it requires a past singularity already in place). But the mathematics is exact — general relativity permits a horizon that only ejects — and this is that mathematics, drawn: Flamm's paraboloid for the spatial geometry, a molten ring at r = 2M, and matter erupting along exact time-reversed free-fall paths.",
-    howItWorks:
-      "The funnel is the true spatial cross-section of the Schwarzschild geometry — Flamm's paraboloid, w(r) = 2√(2M(r−2M)) — the same embedding our wormhole uses for its bridge, sampled as a faint gridded point mesh. The horizon sits at the throat lip, r_s = 2M, drawn as a dense molten ring (the bloom pass makes it blaze). The ejecta are the physics: radial free-fall REVERSED. Infalling 'rain-frame' matter obeys dr/dτ = −√(2M/r); flip the sign and the exact solution has r^{3/2} advancing linearly in proper time — so each particle's whole flight is analytic (no integration, no drift): it erupts through the horizon at escape speed and decelerates forever as it climbs, never able to return, exactly as an infalling particle could never have escaped. A little angular momentum fans the fountain into spirals that tighten near the throat; phase-staggered launches make the streams continuous.",
-    equations: [
-      { label: 'Schwarzschild metric (outside the horizon)', latex: 'ds^2 = -\\Big(1-\\tfrac{2M}{r}\\Big)dt^2 + \\Big(1-\\tfrac{2M}{r}\\Big)^{-1}dr^2 + r^2 d\\Omega^2' },
-      { label: 'the horizon (G = c = 1)', latex: 'r_s = 2M' },
-      { label: 'time-reversed rain-frame flight', latex: '\\frac{dr}{d\\tau} = +\\sqrt{\\tfrac{2M}{r}} \\;\\Rightarrow\\; r^{3/2}(\\tau) = r_s^{3/2} + \\tfrac{3}{2}\\sqrt{2M}\\,\\tau' },
-      { label: "Flamm's paraboloid (the funnel)", latex: 'w(r) = 2\\sqrt{2M\\,(r - 2M)}' },
-    ],
-    params: [
-      { key: 'mass', symbol: 'M', meaning: 'the mass — sets the horizon radius r_s = 2M and reshapes the funnel' },
-      { key: 'spin', symbol: 'L', meaning: 'angular momentum of the ejecta — fans the fountain into spirals' },
-      { key: 'speed', symbol: '\\nu', meaning: 'eruption rate (playback of the analytic flights)' },
-    ],
-    code: "// ejecta: EXACT time-reversed free-fall (no integrator — r^{3/2} is linear in τ)\nconst tau = (t*rate + phase_i) % 1;              // staggered, continuous streams\nconst r = (rs**1.5 + tau*(RMAX**1.5 - rs**1.5))**(2/3);  // erupts fast, climbs slow\nconst th = theta_i + spin*(1 - r/RMAX)*2.2;      // spirals tighten near the throat\ny = flamm(r);                                     // ride the embedding surface\n// horizon ring at r = 2M: dense molten points — the surface nothing re-enters",
-    links: [
-      { label: 'White hole (Wikipedia)', url: 'https://en.wikipedia.org/wiki/White_hole' },
-      { label: 'Schwarzschild metric (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Schwarzschild_metric' },
-      { label: "Flamm's paraboloid", url: 'https://en.wikipedia.org/wiki/Schwarzschild_metric#Flamm.27s_paraboloid' },
-    ],
+      "title": "White Hole",
+      "about": "A white hole is a black hole with time running the other way. Einstein's equations for the space round a single mass (the Schwarzschild solution) contain both: a horizon that things can fall through and never leave, and its mirror image, a horizon that things can leave and never enter. No white hole has ever been observed, and there is no known way for one to form: it would need a singularity already there in the past. This is the mathematics, drawn to scale. The funnel is the real shape of space outside the horizon, which is the orange ring at its throat. Matter leaves the horizon in pulses and climbs away, slowing all the time, and the gaps between the dashes show its speed. Give it sideways motion with the L knob and the streams curve. Up to L = 4M everything still gets away. At exactly 4M it winds onto a circle at r = 4M and stays there. Above 4M it rises, turns round before it reaches 4M and falls back: it comes out of the white hole and ends in the black hole that belongs to the same solution and sits at the same radius. Then flip the arrow of time. The picture becomes the same film run backwards: matter spiralling into a black hole.",
+      "howItWorks": "Units: G = c = 1, and every length and time is in M (that is, GM/c² and GM/c³). The mass knob only sets how large M is drawn. The funnel is Flamm's paraboloid, w(r) = √(8M(r − 2M)), a slice of the space outside the horizon at one moment of Schwarzschild time. It is drawn at true scale with no vertical exaggeration, so a length measured along the surface is the real distance ∫ dr/√(1 − 2M/r). Rings are drawn every M/2 of r (r is a ring's circumference divided by 2π), brighter at whole numbers of M, with 32 spokes. The rings look further apart toward the throat because they are: the first half-M of r, from 2M to 2.5M, is 2.08 M long, and the distance from the horizon to 8M is 9.56 M, not 6 M. The matter follows geodesics with energy E = 1, the reverse of something falling in from rest far away: (dr/dτ)² = 2M/r − L²/r² + 2ML²/r³ and dφ/dτ = L/r², where τ is the matter's own time and L its angular momentum per unit mass. One path is integrated by fourth-order Runge–Kutta in steps of 0.01 M each time a knob changes, and every particle reads it by its age. A pulse leaves about every 1.5 M of τ on each of 32 streams, and a fainter steady stream marks the whole path. Checked: with L = 0, r^(3/2) rises in a straight line with τ and reaches the edge of the default picture (8.64 M) after 10.63 M; every path crosses the horizon with dr/dτ = 1, the speed of light; someone hovering at radius r measures the matter passing at √(2M/r) of light speed whatever L is, 71% at 4M and half at 8M; matter escapes only below L = 4M (found by bisection); at L = 4M it creeps up to the circular orbit at 4M and laps it every 8π M ≈ 25.1 M; above that it turns at (L²/4M)(1 − √(1 − 16M²/L²)), which is 2.74 M for L = 4.5M and 2.29 M for 6M; with L = 2M the path swings through 2.11 radians on its way to infinity, of which the picture shows the first 0.18 of a turn; and the black-hole picture at time τ equals the white-hole picture at −τ, particle for particle. Keep in mind that the dashes move on the matter's own clock. Schwarzschild's time, the natural clock of someone far away, breaks down at the horizon: it puts the crossing infinitely far in the past for a white hole and infinitely far in the future for a black hole. A path that never leaves (L = 4M) is followed for 100 M and then restarted. The funnel is a map of space, not a pit that things fall down. For what a black hole looks like, open Black Hole Shadow; for what light does near one, Light Rays Past a Black Hole.",
+      "equations": [
+          {
+              "label": "Schwarzschild metric (outside the horizon, G = c = 1)",
+              "latex": "ds^2 = -\\Big(1-\\tfrac{2M}{r}\\Big)dt^2 + \\Big(1-\\tfrac{2M}{r}\\Big)^{-1}dr^2 + r^2 d\\Omega^2"
+          },
+          {
+              "label": "the funnel (Flamm's paraboloid)",
+              "latex": "w(r) = \\sqrt{8M\\,(r - 2M)}"
+          },
+          {
+              "label": "distance along the funnel from the horizon",
+              "latex": "\\ell(r) = \\int_{2M}^{r}\\frac{dr'}{\\sqrt{1-2M/r'}} = \\sqrt{r(r-2M)} + 2M\\ln\\!\\Big(\\sqrt{\\tfrac{r}{2M}}+\\sqrt{\\tfrac{r}{2M}-1}\\Big)"
+          },
+          {
+              "label": "paths of the matter (E = 1)",
+              "latex": "\\Big(\\frac{dr}{d\\tau}\\Big)^{2} = \\frac{2M}{r}-\\frac{L^{2}}{r^{2}}+\\frac{2ML^{2}}{r^{3}},\\qquad \\frac{d\\phi}{d\\tau}=\\frac{L}{r^{2}}"
+          },
+          {
+              "label": "no sideways motion (L = 0)",
+              "latex": "r^{3/2}(\\tau) = (2M)^{3/2} + \\tfrac{3}{2}\\sqrt{2M}\\,\\tau"
+          },
+          {
+              "label": "where matter with L > 4M turns back",
+              "latex": "r_{\\text{turn}} = \\frac{L^{2}}{4M}\\Big(1-\\sqrt{1-\\frac{16M^{2}}{L^{2}}}\\Big)"
+          },
+          {
+              "label": "speed measured by someone hovering at r",
+              "latex": "v = \\sqrt{\\frac{2M}{r}}"
+          }
+      ],
+      "params": [
+          {
+              "key": "mass",
+              "symbol": "M",
+              "meaning": "how large the hole is drawn. Everything is measured in M, so this only changes how much of the surroundings fits: out to 15.8 M at 0.12, 8.6 M at 0.22 and 4.75 M at 0.4"
+          },
+          {
+              "key": "spin",
+              "symbol": "L",
+              "meaning": "the matter's angular momentum per unit mass, in M. Below 4 it escapes, at 4 it circles at r = 4M, above 4 it turns round and falls back"
+          },
+          {
+              "key": "arrow",
+              "symbol": "\\pm\\tau",
+              "meaning": "white hole: the matter leaves. Black hole: the same paths run backwards, and the horizon ring turns cold"
+          },
+          {
+              "key": "speed",
+              "symbol": "\\nu",
+              "meaning": "how fast the matter's own time runs: 2.3 M per second at 1"
+          }
+      ],
+      "code": "// one path out of the horizon, in units of M (RK4, step 0.01 M of the matter's own time)\nlet r = 2, v = 1, phi = 0;                       // at the horizon dr/dτ = 1 for every L\nconst acc = r => -1/r**2 + L*L/r**3 - 3*L*L/r**4;  // r″, from (dr/dτ)² = 2/r − L²/r² + 2L²/r³\n// ... step r, v and phi (phi′ = L/r²) until r reaches the edge, falls back to 2, or 100 M pass\n\n// every particle reads that path by its age\nconst age = mod(direction * tau - leftAt_i, T);  // direction = −1 for the black hole\nconst [r_i, phi_i] = path(age);\nx = M * r_i * cos(stream_i + phi_i);  z = -M * r_i * sin(stream_i + phi_i);\ny = M * sqrt(8 * (r_i - 2));                     // on Flamm's paraboloid, true scale",
+      "links": [
+          {
+              "label": "White hole (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/White_hole"
+          },
+          {
+              "label": "Flamm's paraboloid (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Schwarzschild_metric#Flamm's_paraboloid"
+          },
+          {
+              "label": "Kruskal–Szekeres coordinates: both horizons on one map (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Kruskal%E2%80%93Szekeres_coordinates"
+          },
+          {
+              "label": "Schwarzschild geodesics (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Schwarzschild_geodesics"
+          }
+      ]
   },
   marsClouds: {
     title: 'Martian Clouds',
@@ -2875,27 +2927,80 @@ o[1] = p.b * x[0];`,
     ],
   },
   gravityWell: {
-    title: 'Gravity Well',
-    about:
-      "The most famous image in physics outreach: the Sun dents a stretched sheet, and the planets circle the slope. Let's be honest about it up front — it is an ANALOGY, and physicists love to point out its sins: it explains gravity using gravity (the ball 'falls' into the dent because of the very force being illustrated), and real planetary orbits owe far more to curved TIME than to curved space — clocks tick slower deeper in the well, and that gradient is what steers slow-moving bodies. But the picture also gets real things right, and this version does those right: the sheet's depth is the actual Newtonian potential, every planet digs its own little travelling dimple (watch the moon ride its planet's dimple around the Sun's funnel), and the orbits obey Kepler exactly — the inner worlds visibly lap the outer ones. ETHERSIM system #200.",
-    howItWorks:
-      "The membrane's height is the softened Newtonian potential of every body, y ∝ Φ = −Σ GMᵢ/rᵢ — so the Sun digs the deep funnel and the planets carve small moving dimples (amplified; at true scale they'd be invisible). The membrane is a jittered point grid with a woven brightness pattern for the lattice look, re-evaluated in closed form each frame under the moving bodies. Planets ride circular Kepler orbits with angular speed ω ∝ a^{−3/2} (the real third law), each drawn as a small shaded ball resting on the sheet; one moon circles the blue planet, tracing epicycles through the big well. The bloom pass turns the Sun into the glowing anchor of the whole picture.",
-    equations: [
-      { label: 'sheet height = (softened) Newtonian potential', latex: 'y(x,z) \\propto \\Phi = -\\sum_i \\frac{G M_i}{\\sqrt{r_i^2 + \\epsilon^2}}' },
-      { label: "Kepler's third law (the orbits are honest)", latex: '\\omega \\propto a^{-3/2}' },
-      { label: 'what the sheet hides: curved time steers slow orbits', latex: 'd\\tau \\approx dt\\sqrt{1 + \\tfrac{2\\Phi}{c^2}}' },
-    ],
-    params: [
-      { key: 'depth', symbol: '\\Phi_0', meaning: 'well depth — the potential scale of the membrane' },
-      { key: 'speed', symbol: '\\nu', meaning: 'orbital time rate' },
-      { key: 'planets', symbol: 'n', meaning: 'how many planets (each with its own dimple)' },
-    ],
-    code: "// membrane: closed-form potential under the moving bodies, every frame\ny(x,z) = -depth * ( 1/√(r_sun²+ε²) + Σ m_k·A/√(r_k²+ε′²) );\n// planets: real Kepler circles — inner worlds lap outer ones\nθ_k(t) = θ0_k + speed·t / a_k^{3/2};   planet rests ON the sheet at its own dimple\n// moon: circles the blue planet, riding its dimple around the big funnel",
-    links: [
-      { label: 'Gravity well (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Gravity_well' },
-      { label: 'The rubber-sheet analogy and its limits', url: 'https://en.wikipedia.org/wiki/Spacetime#Curvature_of_spacetime' },
-      { label: 'Gravitational time dilation (what really steers orbits)', url: 'https://en.wikipedia.org/wiki/Gravitational_time_dilation' },
-    ],
+      "title": "Gravity Well",
+      "about": "The best-known picture of gravity: the Sun dents a stretched sheet and the planets circle the slope. It is an analogy, and its faults are worth knowing. It explains gravity with gravity, because a ball only rolls into the dent if something pulls it down. Real orbits owe far more to curved time than to curved space: clocks run slower deeper in the well, and that is what steers slow-moving planets. And a marble on a real sheet does not follow these orbits exactly. So the sheet here is used for the one thing it can show honestly: its height is the Newtonian potential, the energy per kilogram needed to climb out. Everything moving on it is real. Mercury, Venus, Earth and Mars follow their true ellipses at their true relative distances, starting where they were on 1 January 2000, and the clock counts years from then. Mercury laps the Sun in 88 days and Mars in 687 because Kepler's third law makes it so, not because the numbers were typed in. Let it run to T + 3.65 years and Earth passes Mars at the close approach of 28 August 2003. The cyan comet is made up, to show Kepler's other laws. Its long axis matches Earth's, so it takes exactly one year whatever shape you give it, and the dots mark its place at 36 equal times. They crowd together far from the Sun, where it crawls, and spread out near the Sun, where it moves four times faster.",
+      "howItWorks": "Units: one length unit is one astronomical unit (AU), time is in years, and at speed 1 a year takes ten seconds. The sheet's height is the potential Φ = −Σ GM/d summed over the Sun, the planets and the Moon, times the depth knob. The depth is a drawing scale only: a potential has no height in metres, which is one more way the picture is an analogy. Outside a small core round each body the potential is exact: twice as far from the Sun, half as deep. Inside the core (0.25 AU for the Sun) the height is the potential of an evenly filled ball, 1.5 times deeper at the centre than at the edge, because a true point mass would dig a bottomless spike. Grid lines are 0.2 AU apart. Each planet follows a Kepler ellipse built from JPL's mean elements for 1 January 2000: semi-major axis, eccentricity, direction of perihelion and starting position. Kepler's equation M = E − e sin E is solved afresh each frame, so nothing drifts, and the period follows from T² = a³. Checked: the years come out as 87.97, 224.70, 365.26 and 686.98 days; Mercury ranges from 0.307 to 0.467 AU and Mars from 1.381 to 1.666; equal areas are swept in equal times; Earth is nearest the Sun (0.983 AU) in the first days of January; Earth and Mars line up within a day of the real oppositions of 28 August 2003, 27 July 2018 and 13 October 2020, 0.371 AU apart in 2003 and 0.673 in March 2012; and Venus passes between Earth and the Sun within a day of its transits of 8 June 2004 and 6 June 2012. The Moon keeps its real month, 13.37 laps a year. The comet has a = 1 AU, so its year equals Earth's at every setting. At 0.6 it ranges from 0.4 to 1.6 AU, moves 4 times faster at the near end, and spends 1/2 + e/π = 69% of its year beyond 1 AU, which is why 24 of its 36 marks lie out there. Not to scale: the planets' dents are their real masses multiplied by 50,000 (Earth's is drawn at 0.150 of the Sun's and is really 3 millionths). They keep their true ratios, so Venus's is 0.82 of Earth's, Mars's about a ninth and the Moon's 1/81. The planets are drawn about 900 times too large and the Sun about 20 times, and the Moon is drawn 54 times too far from Earth. Left out: the tilt of the orbits (Mercury's is 7°), the planets' pull on each other, and the slow drift of the orbits that it causes, so the dates hold for decades around 2000 but not for ever. General relativity is left out too. It turns Mercury's ellipse by 43 arcseconds a century: for that, open Perihelion Precession.",
+      "equations": [
+          {
+              "label": "height of the sheet: the Newtonian potential",
+              "latex": "\\Phi(x,y) = -\\sum_i \\frac{G M_i}{d_i}"
+          },
+          {
+              "label": "inside a body's core of radius R (an evenly filled ball)",
+              "latex": "\\Phi = -\\frac{GM}{2R^{3}}\\,\\big(3R^{2} - d^{2}\\big)"
+          },
+          {
+              "label": "Kepler's third law (years and AU)",
+              "latex": "T^{2} = a^{3}"
+          },
+          {
+              "label": "place on the ellipse at time t",
+              "latex": "\\frac{2\\pi t}{T} + M_0 = E - e\\sin E,\\qquad r = a\\,(1 - e\\cos E)"
+          },
+          {
+              "label": "speed on the ellipse",
+              "latex": "v^{2} = GM\\Big(\\frac{2}{r}-\\frac{1}{a}\\Big)"
+          },
+          {
+              "label": "share of the year spent beyond distance a",
+              "latex": "\\frac{1}{2} + \\frac{e}{\\pi}"
+          },
+          {
+              "label": "what the sheet hides: clocks run slow in the well",
+              "latex": "d\\tau \\approx dt\\,\\sqrt{1 + \\frac{2\\Phi}{c^{2}}}"
+          }
+      ],
+      "params": [
+          {
+              "key": "depth",
+              "symbol": "s",
+              "meaning": "how tall the sheet is drawn. It changes nothing but the picture"
+          },
+          {
+              "key": "speed",
+              "symbol": "\\nu",
+              "meaning": "how fast time runs: ten seconds a year at 1"
+          },
+          {
+              "key": "planets",
+              "symbol": "n",
+              "meaning": "how many planets, counting out from the Sun: Mercury and Venus, then Earth with its Moon, then Mars"
+          },
+          {
+              "key": "comet",
+              "symbol": "e",
+              "meaning": "eccentricity of the comet's orbit: 0 is a circle at Earth's distance, 0.65 reaches from 0.35 to 1.65 AU. Its year stays exactly one year"
+          }
+      ],
+      "code": "// where a body is, t years after 1 January 2000 (AU; x toward longitude 0)\nconst M = (L0 - peri) * DEG + 2 * PI * t / a**1.5;   // mean anomaly: Kepler's third law sets the rate\nlet E = M + e * sin(M);                              // Kepler's equation, by Newton's method\nfor (let k = 0; k < 12; k++) E -= (E - e * sin(E) - M) / (1 - e * cos(E));\nconst u = a * (cos(E) - e), v = a * sqrt(1 - e*e) * sin(E);\nx = u * cos(peri) - v * sin(peri);  y = u * sin(peri) + v * cos(peri);\n\n// height of the sheet at a point: sum over the Sun, the planets and the Moon\nfor (const b of bodies) {\n  const d2 = (x - b.x)**2 + (y - b.y)**2;\n  phi -= d2 >= b.core**2 ? b.mu / sqrt(d2) : b.mu * (3 * b.core**2 - d2) / (2 * b.core**3);\n}\nheight = phi * depth * 0.28;",
+      "links": [
+          {
+              "label": "Approximate positions of the planets: the orbital elements used (JPL)",
+              "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+          },
+          {
+              "label": "Kepler's laws of planetary motion (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion"
+          },
+          {
+              "label": "Gravity well and the rubber-sheet model (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Gravity_well"
+          },
+          {
+              "label": "Gravitational time dilation: what really steers orbits (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Gravitational_time_dilation"
+          }
+      ]
   },
   bec: {
     title: 'Bose–Einstein Condensate',

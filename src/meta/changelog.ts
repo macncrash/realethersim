@@ -18,6 +18,21 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+      "version": "0.1.111",
+      "date": "2026-12-14",
+      "title": "Gravity Well and White Hole, rebuilt on real numbers",
+      "summary": "Two older systems brought up to the standard of the new black hole ones. Gravity Well is now the real inner solar system on the sheet, starting on 1 January 2000, with a test comet for Kepler's laws. White Hole has a true-scale funnel, matter with real sideways motion, and a switch that runs it backwards into a black hole. Every figure in their notes is pinned by a test.",
+      "newSystems": [],
+      "notes": [
+          "Gravity Well (Orbital): Mercury, Venus, Earth and Mars now move on their real ellipses, at their real relative distances and with their real years, from JPL's orbital elements. The clock counts years from 1 January 2000, and Earth passes Mars within a day of the real close approaches of 2003, 2018 and 2020. The Moon keeps its real month.",
+          "Gravity Well: a comet with a one-year orbit and a new knob for its shape. Dots mark its place at 36 equal times, so you can see it crawl far from the Sun and race past it, and its year never changes.",
+          "Gravity Well: the sheet is the exact Newtonian potential outside a small core round each body. The planets' dents are their real mass ratios, all multiplied by 50,000. The fifth planet is gone, because no real one fits on the sheet, and the speed knob no longer makes the planets jump.",
+          "White Hole (Spacetime): the funnel is drawn at true scale with rings every M/2, so the stretching of space toward the horizon can be read off it. Matter leaves in pulses on exact paths. The sideways-motion knob is now real angular momentum: below 4M the matter escapes, at 4M it winds onto a circle at r = 4M, and above it turns round and falls back.",
+          "White Hole: a new arrow-of-time switch runs the same paths backwards, which is a black hole. A clock shows the matter's own time in M.",
+          "Both systems have new Learn notes with the checks listed, and 48 new tests."
+      ]
+  },
+  {
       "version": "0.1.110",
       "date": "2026-12-14",
       "title": "Down the rabbit hole: black holes, horizons and the limits of computing",
